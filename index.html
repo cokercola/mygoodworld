@@ -197,9 +197,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
       <p>No account, no swiping. Tell me a little about yourself and I'll write back personally.</p>
       <p class="fine">Your message comes only to me. I never share it or post it anywhere.</p>
     </div>
-    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <input type="hidden" name="_subject" value="New hello from mygoodworld.com">
-      <input type="hidden" name="_next" value="https://mygoodworld.com/thanks.html">
+    <form id="hello-form" action="https://script.google.com/macros/s/AKfycbzLv8RqOz9kmQqcuEk0QmhTcnI-3ApZxcsO2WtC-J8FtxSIcT_De2-gRAnDl2afVhyMnQ/exec" method="POST">
       <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
       <div class="row">
         <label>First name<input type="text" name="first_name" required autocomplete="given-name"></label>
@@ -220,6 +218,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
       <label>Tell me about a good Saturday for you<textarea name="saturday" rows="4" required></textarea></label>
       <label>A photo or Instagram link (optional)<input type="url" name="link" placeholder="https://"></label>
       <button class="btn" type="submit" style="align-self:flex-start">Send to Michael</button>
+      <p id="form-error" role="alert" style="display:none;margin:0;color:#A9532B;font-weight:600">Sorry, that didn't send. Please try again in a minute.</p>
     </form>
   </div>
 </section>
@@ -230,6 +229,26 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
   <span>© 2026 My Good World</span>
   <span>Made with care in Florence, SC</span>
 </footer>
+
+<script>
+// Sends the form to Michael's Google Sheet, then shows the thank-you page.
+document.getElementById('hello-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  var button = form.querySelector('button[type=submit]');
+  var error = document.getElementById('form-error');
+  button.disabled = true;
+  button.textContent = 'Sending…';
+  error.style.display = 'none';
+  fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+    .then(function () { window.location.href = 'thanks.html'; })
+    .catch(function () {
+      button.disabled = false;
+      button.textContent = 'Send to Michael';
+      error.style.display = 'block';
+    });
+});
+</script>
 
 </body>
 </html>
