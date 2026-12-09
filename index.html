@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G7KV2J60D0"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-G7KV2J60D0');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Good World — Come build a good world with me | Michael, Florence, SC</title>
 <meta name="description" content="I'm Michael, a runner, home cook and builder in Florence, South Carolina. I'm looking for a smart, kind, driven woman who wants marriage and a family. Come say hello.">
@@ -12,6 +20,45 @@
 <meta property="og:description" content="I'm Michael: runner, home cook and builder in Florence, SC, looking for a kind, driven woman who wants marriage and kids.">
 <meta property="og:image" content="https://mygoodworld.com/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3D2E">
+<meta property="og:site_name" content="My Good World">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael smiling, from My Good World">
+<meta name="twitter:title" content="My Good World — Come build a good world with me">
+<meta name="twitter:description" content="I'm Michael: runner, home cook and builder in Florence, SC, looking for a kind, driven woman who wants marriage and kids.">
+<meta name="twitter:image" content="https://mygoodworld.com/images/share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mygoodworld.com/#website",
+      "url": "https://mygoodworld.com/",
+      "name": "My Good World",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://mygoodworld.com/#page",
+      "url": "https://mygoodworld.com/",
+      "name": "My Good World — Come build a good world with me",
+      "isPartOf": {"@id": "https://mygoodworld.com/#website"},
+      "mainEntity": {"@id": "https://mygoodworld.com/#michael"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mygoodworld.com/#michael",
+      "name": "Michael",
+      "url": "https://mygoodworld.com/",
+      "image": "https://mygoodworld.com/images/michael-blazer.jpg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Florence", "addressRegion": "SC", "addressCountry": "US"},
+      "sameAs": ["https://www.youtube.com/@wrenexplained"]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -294,12 +341,39 @@ document.getElementById('hello-form').addEventListener('submit', function (e) {
   button.textContent = 'Sending…';
   error.style.display = 'none';
   fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
-    .then(function () { window.location.href = 'thanks.html'; })
+    .then(function () {
+      // Count the message in Analytics (no names or answers are sent), then go to the thank-you page.
+      var done = false;
+      function go() { if (!done) { done = true; window.location.href = 'thanks.html'; } }
+      if (window.gtag) { gtag('event', 'generate_lead', { form_id: 'hello-form', event_callback: go }); }
+      setTimeout(go, 1000);
+    })
     .catch(function () {
       button.disabled = false;
       button.textContent = 'Send to Michael';
       error.style.display = 'block';
     });
+});
+// Analytics: which buttons and sections people use (no personal info).
+document.addEventListener('click', function (e) {
+  if (!window.gtag) return;
+  var a = e.target.closest('a');
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  if (href === '#hello') {
+    gtag('event', 'say_hello_click', { link_location: a.closest('nav') ? 'nav' : (a.closest('.hero') ? 'hero' : 'other') });
+  } else if (href.indexOf('youtube.com') !== -1) {
+    gtag('event', 'youtube_click', { link_location: a.closest('footer') ? 'footer' : 'youtube_section' });
+  }
+});
+document.querySelectorAll('.faq details').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open && window.gtag) gtag('event', 'faq_open', { question: d.querySelector('summary').textContent.trim() });
+  });
+});
+var formStarted = false;
+document.getElementById('hello-form').addEventListener('focusin', function () {
+  if (!formStarted && window.gtag) { formStarted = true; gtag('event', 'hello_form_start'); }
 });
 </script>
 
