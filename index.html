@@ -40,7 +40,7 @@ nav .btn{padding:11px 20px}
 .hero h1{font-size:clamp(38px,6vw,64px);margin:0 0 20px}
 .lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:540px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:20% 60%;border-radius:24px;height:auto;max-height:640px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:24px;height:auto;max-height:640px}
 .facts{background:var(--green);color:#F3F1EA}
 .facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;padding-top:36px;padding-bottom:36px}
 .facts small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#D9B867}
@@ -53,7 +53,7 @@ section h2{font-size:clamp(32px,4.5vw,44px);margin:0 0 12px}
 .card h3{font-size:23px;margin:0 0 8px}
 .card p{margin:0;color:var(--muted)}
 .sand{background:var(--sand)}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:360px;gap:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:300px;gap:14px}
 .gallery figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#DCE3DA}
 .gallery img{width:100%;height:100%;object-fit:cover}
 .gallery .wide{grid-column:span 2}
@@ -83,7 +83,7 @@ input[type=radio]{width:auto}
 input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hp{position:absolute;left:-9999px}
 .things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:900px){.things{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.things{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:280px}}
 @media (max-width:560px){.things{grid-template-columns:1fr}}
 .things>div{background:#fff;border:1px solid #E3E1D8;border-radius:16px;padding:22px 24px}
 .things h4{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;color:var(--green)}
@@ -104,7 +104,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
   nav a:not(.btn){display:none}
   .hero{gap:28px;padding-top:4px}
   .hero>div:last-child{order:-1}
-  .hero img{max-height:460px;object-position:15% 70%}
+  .hero img{max-height:460px;object-position:50% 25%}
 }
 </style>
 </head>
@@ -134,7 +134,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     </div>
   </div>
   <div>
-    <img src="images/michael-pumpkin.jpg" width="1050" height="1400" alt="Michael smiling in front of a giant jack-o'-lantern sculpture">
+    <img src="images/michael-blazer.jpg" width="1050" height="1400" alt="Michael smiling in a blazer at home">
   </div>
 </div>
 
@@ -180,12 +180,20 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     <h2>A little about me</h2>
     <p class="intro">People would tell you I'm positive, kind and driven, and that I like helping the people around me. I love to cook, I run with the Florence Outside trail club, and I help at races and push for better trails in town. I build websites and software, and I make a science YouTube channel. When I get away, it's to explore a new city, take a day hike or head to the beach. And yes, I'm the guy who shows up to a 5K in a cowboy hat.</p>
     <div class="gallery">
-      <figure class="wide"><img src="images/race-hat.jpg" width="1400" height="934" loading="lazy" alt="Michael running a race in a straw cowboy hat"><figcaption>Yes, I race in the hat</figcaption></figure>
+      <figure class="wide"><img src="images/whitewater.jpg" width="1400" height="1050" loading="lazy" alt="Michael with friends at a whitewater park" style="object-position:center 40%"><figcaption>Whitewater day with friends</figcaption></figure>
+      <figure><img src="images/art-critic.jpg" width="1254" height="1254" loading="lazy" alt="Michael in a black turtleneck and oversized glasses, looking very serious" style="object-position:center 35%"><figcaption>Art critic, reporting for our gallery date</figcaption></figure>
+      <figure><img src="images/topgolf.jpg" width="1050" height="1400" loading="lazy" alt="Michael at Topgolf holding a driver" style="object-position:center 55%"><figcaption>Topgolf enthusiasm</figcaption></figure>
+      <figure><img src="images/race-hat.jpg" width="1400" height="934" loading="lazy" alt="Michael running a race in a straw cowboy hat" style="object-position:center"><figcaption>Yes, I race in the hat</figcaption></figure>
+      <figure><img src="images/dog-friend.jpg" width="1198" height="1400" loading="lazy" alt="Michael with a sleepy dog resting its head on the table" style="object-position:70% 40%"><figcaption>Practicing for my future dog</figcaption></figure>
+      <figure><img src="images/family-time.jpg" width="1332" height="1400" loading="lazy" alt="Michael holding a young family member" style="object-position:center 30%"><figcaption>Family time</figcaption></figure>
       <figure><img src="images/trail-club.jpg" width="933" height="1400" loading="lazy" alt="Michael smiling at a Florence Outside trail club meetup" style="object-position:center 30%"><figcaption>Trail club nights</figcaption></figure>
-      <figure><img src="images/race-rain.jpg" width="963" height="1400" loading="lazy" alt="Michael finishing a race on a rainy fall morning" style="object-position:center 45%"><figcaption>Rain or shine</figcaption></figure>
-      <figure class="wide"><img src="images/camel.jpg" width="1139" height="1400" loading="lazy" alt="Selfie of Michael with a camel" style="object-position:center 55%"><figcaption>Making new friends</figcaption></figure>
-      <figure class="wide"><img src="images/race-booth.jpg" width="1130" height="1400" loading="lazy" alt="Michael volunteering at a race-day booth" style="object-position:center 65%"><figcaption>Race-day volunteer</figcaption></figure>
-      <figure class="m-wide"><img src="images/blazing-sneakers.jpg" width="1050" height="1400" loading="lazy" alt="Michael in costume holding a movie clapperboard at a themed 5K" style="object-position:center 35%"><figcaption>Costume 5K director</figcaption></figure>
+      <figure class="wide"><img src="images/marina.jpg" width="1400" height="1050" loading="lazy" alt="Michael with friends at a marina on a sunny day" style="object-position:center 40%"><figcaption>Coastal weekends</figcaption></figure>
+      <figure><img src="images/caveman.jpg" width="394" height="394" loading="lazy" alt="Michael in a cave-woman photo cutout" style="object-position:center"><figcaption>Never too old for a photo cutout</figcaption></figure>
+      <figure><img src="images/michael-pumpkin.jpg" width="1050" height="1400" loading="lazy" alt="Michael with a giant jack-o'-lantern sculpture" style="object-position:20% 70%"><figcaption>City of Halloween</figcaption></figure>
+      <figure><img src="images/camel.jpg" width="1139" height="1400" loading="lazy" alt="Selfie of Michael with a camel" style="object-position:center 55%"><figcaption>Making new friends</figcaption></figure>
+      <figure><img src="images/race-booth.jpg" width="1130" height="1400" loading="lazy" alt="Michael volunteering at a race-day booth" style="object-position:center 65%"><figcaption>Race-day volunteer</figcaption></figure>
+      <figure><img src="images/blazing-sneakers.jpg" width="1050" height="1400" loading="lazy" alt="Michael in costume holding a movie clapperboard at a themed 5K" style="object-position:center 35%"><figcaption>Costume 5K director</figcaption></figure>
+      <figure><img src="images/beach-friends.jpg" width="720" height="960" loading="lazy" alt="Michael with friends on a patio at the beach" style="object-position:center 35%"><figcaption>Beach house crew</figcaption></figure>
     </div>
     <div class="tags">
       <span>Runner</span><span>Loves to cook</span><span>Day hikes</span><span>Beach days</span><span>New cities</span><span>Builds things</span><span>YouTube creator</span><span>Good with camels</span>
