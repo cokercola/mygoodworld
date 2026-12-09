@@ -82,6 +82,12 @@ input,textarea{font:inherit;padding:13px 14px;border:1px solid #C9C6BA;border-ra
 input[type=radio]{width:auto}
 input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hp{position:absolute;left:-9999px}
+.things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.things{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.things{grid-template-columns:1fr}}
+.things>div{background:#fff;border:1px solid #E3E1D8;border-radius:16px;padding:22px 24px}
+.things h4{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;color:var(--green)}
+.things p{margin:0;color:var(--muted)}
 .yt{background:#14281E;color:#E6EAE3}
 .yt-inner{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .yt-inner>div{flex:1 1 420px;min-width:0}
@@ -138,6 +144,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     <div><small>Lives in</small><b>Florence, SC</b></div>
     <div><small>Wants</small><b>Marriage &amp; 1–2 kids</b></div>
     <div><small>Family</small><b>Most live nearby</b></div>
+    <div><small>Work</small><b>Good job, fully remote</b></div>
   </div>
 </div>
 
@@ -183,6 +190,15 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     <div class="tags">
       <span>Runner</span><span>Loves to cook</span><span>Day hikes</span><span>Beach days</span><span>New cities</span><span>Builds things</span><span>YouTube creator</span><span>Good with camels</span>
     </div>
+    <h3 style="font-size:26px;margin:56px 0 20px">A few more things about me</h3>
+    <div class="things">
+      <div><h4>Work</h4><p>I have a good job that's fully remote, so I have flexibility in where we live and how we plan our days.</p></div>
+      <div><h4>In the kitchen</h4><p>Breakfast is my favorite thing to make, but I love trying new recipes I find on Instagram. Expect to be my taste tester.</p></div>
+      <div><h4>Travel</h4><p>I loved Scotland. Iceland and Switzerland are next on my list, and I'd love company.</p></div>
+      <div><h4>Next goal</h4><p>Running a marathon next fall. Cheering from the finish line is a perfectly good way to join in.</p></div>
+      <div><h4>The hat</h4><p>I started wearing a cowboy hat to adventure races as a joke. It stuck, and now people look for it.</p></div>
+      <div><h4>A dog someday</h4><p>No pets yet, but I want to get a dog. If you have opinions on breeds, I'm listening.</p></div>
+    </div>
   </div>
 </section>
 
@@ -210,11 +226,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     </details>
     <details>
       <summary>Would you relocate?</summary>
-      <p>Yes. Florence is home and I love it here, but I'd relocate for the right person and the right life together.</p>
+      <p>Yes. Florence is home and I love it here, but my job is fully remote, so I'd relocate for the right person and the right life together.</p>
     </details>
     <details>
       <summary>What would a first date look like?</summary>
-      <p>Coffee or an easy walk on the rail trail, then maybe dinner if we're both enjoying it. If you're in the mood, I'll cook.</p>
+      <p>Coffee or an easy walk on the rail trail, then maybe dinner if we're both enjoying it. Eventually, I'll make you breakfast.</p>
     </details>
   </div>
 </section>
