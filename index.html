@@ -484,5 +484,147 @@ document.getElementById('hello-form').addEventListener('focusin', function () {
 });
 </script>
 
+<!-- ===== Mobile fixes: swipe date cards, swipe gallery, tap-to-open "A few more things" ===== -->
+<style>
+@media (max-width: 700px) {
+
+  /* ---------- 1. Date ideas: one swipeable row, ~2.3 cards visible ---------- */
+  #dates .filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #dates .filters::-webkit-scrollbar { display: none; }
+  #dates .filters button { flex: 0 0 auto; white-space: nowrap; }
+
+  #dates .dates {
+    display: flex !important;
+    grid-template-columns: none;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2px;
+    padding: 4px 2px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #dates .dates > .date {
+    flex: 0 0 42%;
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+  }
+  #dates .dates > .date[hidden],
+  #dates .dates > .date.hidden { display: none !important; }
+  #dates .dates > .date h4 { font-size: 1rem; line-height: 1.25; }
+  #dates .dates > .date p  { font-size: .9rem; line-height: 1.4; }
+  #dates .dates > .date button { margin-top: auto; font-size: .85rem; }
+
+  /* ---------- 3. Photo gallery: swipeable row ---------- */
+  #about .gallery {
+    display: flex !important;
+    grid-template-columns: none;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #about .gallery > figure {
+    flex: 0 0 82%;
+    margin: 0;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    scroll-snap-align: center;
+  }
+  #about .gallery > figure img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  /* "Swipe" hint under each row */
+  .swipe-hint {
+    display: block;
+    font-size: .8rem;
+    opacity: .65;
+    margin: -4px 0 10px;
+  }
+
+  /* ---------- 4. "A few more things": tap to open ---------- */
+  #about .things { display: block !important; }
+  #about .things > div {
+    border-bottom: 1px solid rgba(0,0,0,.12);
+    padding: 0;
+    margin: 0;
+  }
+  #about .things > div > h4 {
+    margin: 0;
+    padding: 14px 28px 14px 0;
+    cursor: pointer;
+    position: relative;
+  }
+  #about .things > div > h4::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+  #about .things > div.open > h4::after { content: "\2212"; }
+  #about .things > div > :not(h4) { display: none; }
+  #about .things > div.open > :not(h4) { display: block; padding-bottom: 12px; }
+}
+
+/* Hint is phone-only */
+@media (min-width: 701px) { .swipe-hint { display: none; } }
+</style>
+
+<script>
+(function () {
+  // Add a small "swipe" hint under the date row and the gallery
+  function addHint(el, text) {
+    if (!el || el.nextElementSibling && el.nextElementSibling.classList.contains('swipe-hint')) return;
+    var s = document.createElement('small');
+    s.className = 'swipe-hint';
+    s.textContent = text;
+    el.insertAdjacentElement('afterend', s);
+  }
+  addHint(document.querySelector('#dates .dates'), 'Swipe for more ideas →');
+  addHint(document.querySelector('#about .gallery'), 'Swipe for more photos →');
+
+  // When a date filter is tapped, jump the row back to the first card
+  var row = document.querySelector('#dates .dates');
+  document.querySelectorAll('#dates .filters button').forEach(function (b) {
+    b.addEventListener('click', function () { if (row) row.scrollTo({ left: 0, behavior: 'smooth' }); });
+  });
+
+  // Tap-to-open for "A few more things about me"
+  document.querySelectorAll('#about .things > div').forEach(function (item) {
+    var h = item.querySelector('h4');
+    if (!h) return;
+    h.setAttribute('role', 'button');
+    h.setAttribute('tabindex', '0');
+    h.setAttribute('aria-expanded', 'false');
+    function toggle() {
+      var open = item.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+})();
+</script>
+<!-- ===== end mobile fixes ===== -->
 </body>
 </html>
