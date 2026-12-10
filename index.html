@@ -142,6 +142,22 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .yt p{font-size:18px;color:#CDD5CB;max-width:560px;margin:0 0 24px}
 .yt-card{flex:0 1 340px;aspect-ratio:16/9;border-radius:20px;background:#1F3D2E;border:1px solid #2F5541;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#F3F1EA;text-decoration:none;font-weight:600}
 .yt-card:hover{background:#25483A;color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.filters button{font:inherit;font-size:15px;font-weight:500;background:#fff;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+.filters button:hover{border-color:var(--green)}
+.filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.date{background:#fff;border:1px solid #E3E1D8;border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.date[hidden]{display:none}
+.date small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B5A2E}
+.date h4{margin:8px 0 6px;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;line-height:1.2;color:var(--green)}
+.date p{margin:0 0 18px;color:var(--muted);flex:1}
+.date button{font:inherit;font-size:15px;font-weight:600;align-self:flex-start;background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:9px 16px;cursor:pointer}
+.date button:hover{background:var(--accent);color:#fff}
+.picked{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sand);border-radius:12px;padding:12px 14px;font-size:15px}
+.picked.on{display:flex}
+.picked b{color:var(--green)}
+.picked button{font:inherit;font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
 footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:14px;color:#6A6E64;padding-top:28px;padding-bottom:28px}
 @media (max-width:700px){
   section{padding:64px 0}
@@ -163,6 +179,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     <a href="#looking">What I'm looking for</a>
     <a href="#about">About me</a>
     <a href="#youtube">YouTube</a>
+    <a href="#dates">Date ideas</a>
     <a href="#faq">Questions</a>
     <a class="btn" href="#hello">Say hello</a>
   </nav>
@@ -272,6 +289,55 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
   </div>
 </section>
 
+<section id="dates" class="sand">
+  <div class="wrap">
+    <p class="kicker">Coming up</p>
+    <h2>Want a date for one of these?</h2>
+    <p class="intro">Real plans I'd love company for. Pick one and I'll know where to start, or tell me your own idea.</p>
+    <div class="filters" role="group" aria-label="Filter date ideas">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="easy" aria-pressed="false">Easy first dates</button>
+      <button type="button" data-filter="outdoors" aria-pressed="false">Outdoors</button>
+      <button type="button" data-filter="trips" aria-pressed="false">Day trips</button>
+      <button type="button" data-filter="mine" aria-pressed="false">My world</button>
+      <button type="button" data-filter="dreams" aria-pressed="false">Bigger dreams</button>
+    </div>
+    <div class="dates">
+      <!-- Easy first dates -->
+      <div class="date" data-cat="easy"><small>Any weekend</small><h4>Coffee and a rail trail walk</h4><p>Easy pace, good talk, back in time for lunch.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>A Friday night</small><h4>Downtown Florence dinner</h4><p>You pick the spot, or I'll pick my favorite.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>Any evening</small><h4>Putt-putt rematch</h4><p>Loser buys ice cream.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>Any evening</small><h4>Topgolf, no skill required</h4><p>I bring the enthusiasm, not the swing.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>A rainy Saturday</small><h4>Museum or gallery afternoon</h4><p>Bring your best art-critic face.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>A Friday night</small><h4>Paint and sip class</h4><p>Neither of us has to be good at it.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>A Saturday morning</small><h4>Farmers market stroll</h4><p>Coffee in hand, pick something new to try.</p><button type="button">Want a date for this?</button></div>
+      <!-- Outdoors -->
+      <div class="date" data-cat="outdoors"><small>Spring or fall</small><h4>Horseback ride on the beach</h4><p>Myrtle Beach area, slow and scenic.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="outdoors"><small>Early spring</small><h4>Congaree National Park</h4><p>Boardwalk trail through the old-growth forest.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="outdoors"><small>Summer</small><h4>Kayaking a quiet river</h4><p>Paddle slow, look for turtles.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="outdoors"><small>A weeknight</small><h4>Trail club night</h4><p>Walk or run, nobody's keeping score.</p><button type="button">Want a date for this?</button></div>
+      <!-- Day trips (2 hours or less) -->
+      <div class="date" data-cat="trips"><small>Spring</small><h4>Wandering Charleston</h4><p>Old streets, the waterfront, a great lunch.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="trips"><small>Fall</small><h4>Horseback riding near Charleston</h4><p>Trail ride through the Lowcountry.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="trips"><small>Summer</small><h4>Whitewater day in Charlotte</h4><p>The rapids, then dinner in the city.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="trips"><small>Any season</small><h4>Columbia for the day</h4><p>The zoo, the riverwalk, somewhere new to eat.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="trips"><small>April</small><h4>ArtFields in Lake City</h4><p>Art all over a small town, close to home.</p><button type="button">Want a date for this?</button></div>
+      <!-- My world -->
+      <div class="date" data-cat="mine"><small>Spring race season</small><h4>Race day, cowboy hat included</h4><p>Cheer at the finish, brunch after.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="mine"><small>Any race weekend</small><h4>Volunteer with me at a race</h4><p>Hand out water, meet my people.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="mine"><small>Now through next fall</small><h4>Train with me for the marathon</h4><p>Join my training runs, or sign up and run it with me.</p><button type="button">Want a date for this?</button></div>
+      <!-- Bigger dreams -->
+      <div class="date" data-cat="dreams"><small>Someday</small><h4>Northern lights in Iceland</h4><p>Hot springs by day, sky watching by night.</p><button type="button">I'd go on this one</button></div>
+      <div class="date" data-cat="dreams"><small>Someday</small><h4>The Swiss Alps by train</h4><p>Mountain towns, lakes and too much chocolate.</p><button type="button">I'd go on this one</button></div>
+      <div class="date" data-cat="dreams"><small>Someday</small><h4>Back to Scotland, together</h4><p>I'll show you why I loved it.</p><button type="button">I'd go on this one</button></div>
+      <div class="date" data-cat="dreams"><small>Someday</small><h4>Italy, one meal at a time</h4><p>A cooking class, then eating our homework.</p><button type="button">I'd go on this one</button></div>
+      <div class="date" data-cat="dreams"><small>Someday</small><h4>A national park road trip</h4><p>Grand Canyon, Zion, and the long drive between.</p><button type="button">I'd go on this one</button></div>
+      <div class="date" data-cat="dreams"><small>Someday</small><h4>Run a race abroad</h4><p>I run, you cheer, then we explore the city.</p><button type="button">I'd go on this one</button></div>
+      <div class="date" data-cat="dreams"><small>When it's time</small><h4>Pick out our dog</h4><p>Shelter visits and strong opinions welcome.</p><button type="button">I'd go on this one</button></div>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap faq">
     <h2>Questions you might have</h2>
@@ -299,6 +365,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     </div>
     <form id="hello-form" action="https://script.google.com/macros/s/AKfycbzLv8RqOz9kmQqcuEk0QmhTcnI-3ApZxcsO2WtC-J8FtxSIcT_De2-gRAnDl2afVhyMnQ/exec" method="POST">
       <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="date_idea" id="date-idea" value="">
+      <div class="picked" id="picked" aria-live="polite">Date idea: <b id="picked-name"></b><button type="button" id="picked-clear">Remove</button></div>
       <div class="row">
         <label>First name<input type="text" name="first_name" required autocomplete="given-name"></label>
         <label style="flex:0 1 110px">Age<input type="number" name="age" min="18" max="99" required></label>
@@ -371,6 +439,45 @@ document.querySelectorAll('.faq details').forEach(function (d) {
     if (d.open && window.gtag) gtag('event', 'faq_open', { question: d.querySelector('summary').textContent.trim() });
   });
 });
+// Date ideas: filter buttons, and "Want a date for this?" fills in the form.
+(function () {
+  var filters = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.date');
+  filters.forEach(function (f) {
+    f.addEventListener('click', function () {
+      var cat = f.getAttribute('data-filter');
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === f ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = cat !== 'all' && c.getAttribute('data-cat') !== cat; });
+      if (window.gtag) gtag('event', 'date_filter', { filter: cat });
+    });
+  });
+  var idea = document.getElementById('date-idea');
+  var picked = document.getElementById('picked');
+  var pickedName = document.getElementById('picked-name');
+  var saturday = document.querySelector('textarea[name=saturday]');
+  var prefix = "I'd love a date for: ";
+  function clearLine() {
+    saturday.value = saturday.value.split('\n').filter(function (l) { return l.indexOf(prefix) !== 0; }).join('\n').replace(/^\n+/, '');
+  }
+  cards.forEach(function (c) {
+    c.querySelector('button').addEventListener('click', function () {
+      var title = c.querySelector('h4').textContent.trim();
+      idea.value = title;
+      pickedName.textContent = title;
+      picked.classList.add('on');
+      clearLine();
+      saturday.value = prefix + title + '\n\n' + saturday.value;
+      if (window.gtag) gtag('event', 'date_idea_click', { idea: title, category: c.getAttribute('data-cat') });
+      document.getElementById('hello').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { document.querySelector('input[name=first_name]').focus({ preventScroll: true }); }, 600);
+    });
+  });
+  document.getElementById('picked-clear').addEventListener('click', function () {
+    idea.value = '';
+    picked.classList.remove('on');
+    clearLine();
+  });
+})();
 var formStarted = false;
 document.getElementById('hello-form').addEventListener('focusin', function () {
   if (!formStarted && window.gtag) { formStarted = true; gtag('event', 'hello_form_start'); }
