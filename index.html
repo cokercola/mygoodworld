@@ -304,6 +304,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
     </div>
     <div class="dates">
       <!-- Easy first dates -->
+      <div class="date" data-cat="easy"><small>My first time ever</small><h4>Teach me pickleball</h4><p>I've never played. You can laugh at me, then I'll buy lunch.</p><button type="button">Want a date for this?</button></div>
+      <div class="date" data-cat="easy"><small>Baseball season</small><h4>A night at the ballpark</h4><p>Hot dogs, peanuts and cheering for the home team.</p><button type="button">Want a date for this?</button></div>
       <div class="date" data-cat="easy"><small>Any weekend</small><h4>Coffee and a rail trail walk</h4><p>Easy pace, good talk, back in time for lunch.</p><button type="button">Want a date for this?</button></div>
       <div class="date" data-cat="easy"><small>A Friday night</small><h4>Downtown Florence dinner</h4><p>You pick the spot, or I'll pick my favorite.</p><button type="button">Want a date for this?</button></div>
       <div class="date" data-cat="easy"><small>Any evening</small><h4>Putt-putt</h4><p>Loser buys ice cream.</p><button type="button">Want a date for this?</button></div>
@@ -586,7 +588,71 @@ document.getElementById('hello-form').addEventListener('focusin', function () {
 
 /* Hint is phone-only */
 @media (min-width: 701px) { .swipe-hint { display: none; } }
+
+/* Date ideas on desktop: show the top 8, the rest behind a button */
+.dates-more { display: none; }
+@media (min-width: 701px) {
+  #dates .dates.collapsed > .date.extra { display: none; }
+  .dates-more {
+    display: block;
+    margin: 22px auto 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--green);
+    border: 1.5px solid var(--green);
+    border-radius: 999px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  .dates-more:hover { background: var(--green); color: #fff; }
+  .dates-more[hidden] { display: none; }
+}
 </style>
+
+<script>
+// Date ideas: on desktop, the "All" view shows 8 cards with a "See all" button.
+(function () {
+  var SHOW = 8;
+  var row = document.querySelector('#dates .dates');
+  if (!row) return;
+  var cards = row.querySelectorAll('.date');
+  var expanded = false;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dates-more';
+  row.insertAdjacentElement('afterend', btn);
+
+  function currentFilter() {
+    var on = document.querySelector('#dates .filters button[aria-pressed="true"]');
+    return on ? on.getAttribute('data-filter') : 'all';
+  }
+  function apply() {
+    var isAll = currentFilter() === 'all';
+    var shown = 0;
+    cards.forEach(function (c) {
+      c.classList.remove('extra');
+      if (c.hidden) return;
+      shown++;
+      if (shown > SHOW) c.classList.add('extra');
+    });
+    row.classList.toggle('collapsed', isAll && !expanded);
+    btn.hidden = !isAll || shown <= SHOW;
+    btn.textContent = expanded ? 'Show fewer' : 'See all ' + shown + ' ideas';
+  }
+  btn.addEventListener('click', function () {
+    expanded = !expanded;
+    apply();
+    if (!expanded) document.getElementById('dates').scrollIntoView({ behavior: 'smooth' });
+    if (window.gtag) gtag('event', 'date_ideas_toggle', { expanded: expanded });
+  });
+  document.querySelectorAll('#dates .filters button').forEach(function (b) {
+    b.addEventListener('click', function () { expanded = false; apply(); });
+  });
+  apply();
+})();
+</script>
 
 <script>
 (function () {
