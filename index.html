@@ -417,7 +417,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-si
         </div>
       </fieldset>
       <label>Tell me about a good Saturday for you<textarea name="saturday" rows="4" required></textarea></label>
-      <label>A photo or Instagram link (optional)<input type="url" name="link" placeholder="https://"></label>
+      <label>Your Instagram, Facebook, or a link to a photo (optional)<input type="text" name="link" maxlength="300" autocomplete="off" placeholder="@yourhandle or a link"></label>
       <button class="btn" type="submit" style="align-self:flex-start">Send to Michael</button>
       <p id="form-error" role="alert" style="display:none;margin:0;color:#A9532B;font-weight:600">Sorry, that didn't send. Please try again in a minute.</p>
     </form>
