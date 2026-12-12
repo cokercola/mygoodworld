@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G7KV2J60D0"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-G7KV2J60D0');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Five | A free daily trivia game</title>
+<meta name="description" content="Daily Five is a free daily trivia game: five quick questions on geography, food and cooking, science, running and anything goes. New questions every day.">
+<link rel="canonical" href="https://mygoodworld.com/daily/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Five | A free daily trivia game">
+<meta property="og:description" content="Five quick trivia questions a day. Just for fun.">
+<meta property="og:url" content="https://mygoodworld.com/daily/">
+<meta name="theme-color" content="#1F3D2E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F3D2E;--accent:#A9532B;--ink:#22261F;--muted:#4A4F45;--paper:#FAFAF7;--sand:#F1EFE8;--line:#D9D6CB;--right:#2F6B45;--right-bg:#E3EFE6;--wrong-bg:#F7E8E0;--wrong-ink:#8A3F1E}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;display:flex;flex-direction:column;align-items:center;padding:20px 16px 32px}
+a{color:var(--accent)}
+.byline{margin:0 0 16px;font-size:14px;color:var(--muted);text-align:center}
+.byline a{color:var(--green);font-weight:600;text-decoration:none}
+.byline a:hover{text-decoration:underline}
+.card{width:100%;max-width:460px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px 24px}
+[hidden]{display:none !important}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--green);margin:0}
+button{font:inherit;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:17px;font-weight:600}
+.btn:hover{background:#923F1C}
+.btn.dark{background:var(--green)}
+.btn.dark:hover{background:#163023}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #E9C98B;outline-offset:2px}
+/* start */
+#start{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:12px 8px}
+.kicker{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+#start h1{font-size:48px;line-height:1.05}
+.sub{margin:0;font-size:17px;font-weight:500}
+.date{margin:0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:500;color:var(--green);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.fine{margin:0;font-size:13px;color:var(--muted)}
+/* play */
+#play{display:flex;flex-direction:column;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top .name{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;color:var(--green)}
+.top .count{font-size:13px;font-weight:500;color:var(--muted)}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.bar span{height:6px;border-radius:3px;background:var(--line)}
+.bar span.done{background:var(--green)}
+.bar span.now{background:var(--accent)}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:#E3EBE5;border-radius:999px;padding:6px 12px}
+#q{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:26px;line-height:1.25;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:500;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt .l{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;font-size:13px;font-weight:600;background:var(--sand);color:var(--muted)}
+.opt .t{flex-grow:1}
+.opt .m{flex:none;display:none}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.6}
+.opt.right{background:var(--right-bg);border:2px solid var(--right);color:var(--green);opacity:1}
+.opt.right .l{background:var(--right);color:#fff}
+.opt.right .m.ok{display:block}
+.opt.wrong{background:var(--wrong-bg);border:2px solid var(--accent);color:#6E3216;opacity:1}
+.opt.wrong .l{background:var(--accent);color:#fff}
+.opt.wrong .m.no{display:block}
+.fb{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px}
+.fb.right{background:var(--right-bg)}
+.fb.wrong{background:var(--wrong-bg)}
+.fb b{font-size:16px}
+.fb.right b{color:var(--right)}
+.fb.wrong b{color:var(--wrong-ink)}
+.fb p{margin:0;font-size:15px}
+/* done */
+#done{display:flex;flex-direction:column;gap:20px}
+.score{text-align:center}
+.score h2{font-size:64px;line-height:1}
+.score p{margin:6px 0 0;font-size:17px;font-weight:500}
+.squares{display:flex;justify-content:center;gap:8px}
+.sq{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.sq.right{background:var(--right)}
+.sq.wrong{background:var(--wrong-bg);border:2px solid var(--accent)}
+.review{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.review li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.review .c{color:var(--muted);flex:none}
+.review .missed .c{color:var(--wrong-ink);font-weight:600}
+.review .a{font-weight:500;text-align:right}
+.share{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted);white-space:pre-line;margin:0}
+.copied{margin:-8px 0 0;text-align:center;font-size:14px;font-weight:600;color:var(--right);min-height:21px}
+footer{margin-top:20px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:400px){
+  .card{padding:22px 16px}
+  #start h1{font-size:42px}
+  #q{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<p class="byline">A trivia game from <a href="/">My Good World</a></p>
+
+<main class="card">
+
+  <!-- Start screen -->
+  <section id="start" aria-labelledby="title">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#A9532B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    <div>
+      <p class="kicker">Just for fun</p>
+      <h1 id="title">Daily Five</h1>
+      <p class="sub">A free daily trivia game</p>
+      <p class="date" id="today"></p>
+    </div>
+    <p style="margin:0;font-size:16px">Five quick questions, one from each topic. Takes about two minutes.</p>
+    <ul class="chips" aria-label="Today's topics">
+      <li>Geography</li><li>Food &amp; cooking</li><li>Science</li><li>Running</li><li>Anything goes</li>
+    </ul>
+    <button class="btn" id="go" type="button">Play today's five</button>
+    <p class="fine">New questions every day at midnight Eastern</p>
+  </section>
+
+  <!-- Question screen -->
+  <section id="play" hidden aria-live="polite">
+    <div>
+      <div class="top"><span class="name">Daily Five</span><span class="count" id="count"></span></div>
+      <div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <span class="tag" id="tag"></span>
+    <h2 id="q" tabindex="-1"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden><b id="verdict"></b><p id="why"></p></div>
+    <button class="btn dark" id="next" type="button" hidden>Next question</button>
+  </section>
+
+  <!-- Results screen -->
+  <section id="done" hidden>
+    <div class="top"><span class="name">Daily Five</span><span class="count" id="doneDate"></span></div>
+    <div class="score">
+      <h2 id="score" tabindex="-1"></h2>
+      <p id="cheer"></p>
+    </div>
+    <div class="squares" id="squares"></div>
+    <ul class="review" id="review"></ul>
+    <p class="share" id="share"></p>
+    <button class="btn" id="copy" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+      Copy my score
+    </button>
+    <p class="copied" id="copied" role="status"></p>
+    <p class="fine" style="text-align:center" id="countdown"></p>
+  </section>
+
+</main>
+
+<footer>Made for fun at <a href="/">mygoodworld.com</a></footer>
+
+<script src="questions.js"></script>
+<script>
+(function () {
+  var CATS = [
+    { id: "geo",  label: "Geography" },
+    { id: "food", label: "Food & cooking" },
+    { id: "sci",  label: "Science" },
+    { id: "run",  label: "Running" },
+    { id: "any",  label: "Anything goes" }
+  ];
+  var TZ = "America/New_York";
+  var ALL = window.DAILY_FIVE_QUESTIONS || [];
+
+  /* ---- Today's date in Eastern time ---- */
+  function etParts() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+    if (o.hour === 24) o.hour = 0;
+    return o;
+  }
+  var now = etParts();
+  var dayIndex = Math.round((Date.UTC(now.year, now.month - 1, now.day) - Date.UTC(2026, 11, 12)) / 86400000);
+  var todayLong = new Date().toLocaleDateString("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
+  var todayShort = new Date().toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" });
+
+  /* ---- Pick today's five, the same for everyone ---- */
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function rng(seed) { // mulberry32
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var STEP = [1, 3, 7, 9, 11]; // different step per topic so the same five don't repeat together
+  var today = CATS.map(function (cat, i) {
+    var list = ALL.filter(function (q) { return q.c === cat.id; });
+    var src = list[mod(dayIndex * STEP[i] + i * 5, list.length)];
+    var rand = rng(dayIndex * 31 + i + 1000);
+    var answers = src.a.map(function (text, k) { return { text: text, correct: k === 0 }; });
+    for (var j = answers.length - 1; j > 0; j--) { // shuffle answers
+      var r = Math.floor(rand() * (j + 1));
+      var tmp = answers[j]; answers[j] = answers[r]; answers[r] = tmp;
+    }
+    return { cat: cat.label, q: src.q, answers: answers, why: src.w, right: src.a[0] };
+  });
+
+  /* ---- Elements ---- */
+  function $(id) { return document.getElementById(id); }
+  var screens = { start: $("start"), play: $("play"), done: $("done") };
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
+  }
+  $("today").textContent = todayLong;
+  $("doneDate").textContent = todayShort;
+
+  var CHECK = '<svg class="m ok" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var CROSS = '<svg class="m no" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9532B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  var current = 0;
+  var results = []; // true / false per question
+
+  function renderQuestion() {
+    var item = today[current];
+    $("count").textContent = "Question " + (current + 1) + " of 5";
+    var segs = $("bar").children;
+    for (var i = 0; i < segs.length; i++) {
+      segs[i].className = i < current ? "done" : (i === current ? "now" : "");
+    }
+    $("tag").textContent = item.cat;
+    $("q").textContent = item.q;
+    $("fb").hidden = true;
+    $("next").hidden = true;
+    $("next").textContent = current === 4 ? "See my score" : "Next question";
+
+    var box = $("opts");
+    box.innerHTML = "";
+    item.answers.forEach(function (ans, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerHTML = '<span class="l">' + "ABCD"[k] + '</span><span class="t"></span>' + CHECK + CROSS;
+      b.querySelector(".t").textContent = ans.text;
+      b.addEventListener("click", function () { choose(k); });
+      box.appendChild(b);
+    });
+    $("q").focus();
+  }
+
+  function choose(k) {
+    var item = today[current];
+    var buttons = $("opts").children;
+    var gotIt = item.answers[k].correct;
+    results.push(gotIt);
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (item.answers[i].correct) buttons[i].classList.add("right");
+      else if (i === k) buttons[i].classList.add("wrong");
+      else buttons[i].classList.add("dim");
+    }
+    var fb = $("fb");
+    fb.className = "fb " + (gotIt ? "right" : "wrong");
+    $("verdict").textContent = gotIt ? "Correct!" : "Not quite. The answer is " + item.right + ".";
+    $("why").textContent = item.why;
+    fb.hidden = false;
+    $("next").hidden = false;
+    $("next").focus();
+  }
+
+  function renderResults() {
+    var total = results.filter(Boolean).length;
+    $("score").textContent = total + " / 5";
+    $("cheer").textContent = ["Tomorrow's a new day!", "Good start!", "Not bad!", "Nice work!", "Great job!", "Perfect score!"][total];
+
+    var sq = $("squares");
+    sq.innerHTML = "";
+    results.forEach(function (ok, i) {
+      var d = document.createElement("div");
+      d.className = "sq " + (ok ? "right" : "wrong");
+      d.setAttribute("role", "img");
+      d.setAttribute("aria-label", today[i].cat + ": " + (ok ? "right" : "missed"));
+      d.innerHTML = ok
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9532B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+      sq.appendChild(d);
+    });
+
+    var list = $("review");
+    list.innerHTML = "";
+    today.forEach(function (item, i) {
+      var li = document.createElement("li");
+      if (!results[i]) li.className = "missed";
+      var c = document.createElement("span"); c.className = "c";
+      c.textContent = item.cat + (results[i] ? "" : " (missed)");
+      var a = document.createElement("span"); a.className = "a";
+      a.textContent = item.right;
+      li.appendChild(c); li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    var boxes = results.map(function (ok) { return ok ? "🟩" : "🟥"; }).join("");
+    $("share").textContent = "Daily Five · " + todayShort + " · " + total + "/5\n" + boxes + "\nmygoodworld.com/daily";
+
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+    $("score").focus();
+    if (window.gtag) gtag("event", "daily_five_finish", { score: total });
+  }
+
+  function updateCountdown() {
+    var n = etParts();
+    var left = 86400 - (n.hour * 3600 + n.minute * 60 + n.second);
+    var h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60);
+    $("countdown").textContent = "New questions in " + h + "h " + m + "m";
+  }
+
+  function copyScore() {
+    var text = $("share").textContent;
+    function done() {
+      $("copied").textContent = "Copied! Paste it anywhere to share.";
+      setTimeout(function () { $("copied").textContent = ""; }, 4000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { $("copied").textContent = "Select the text above to copy it."; }
+      document.body.removeChild(t);
+    }
+  }
+
+  $("go").addEventListener("click", function () {
+    show("play");
+    renderQuestion();
+    if (window.gtag) gtag("event", "daily_five_start");
+  });
+  $("next").addEventListener("click", function () {
+    current++;
+    if (current < 5) renderQuestion();
+    else { show("done"); renderResults(); }
+  });
+  $("copy").addEventListener("click", copyScore);
+})();
+</script>
+</body>
+</html>
